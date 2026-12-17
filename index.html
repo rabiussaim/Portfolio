@@ -4,13 +4,79 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Hafiz Rabi-Us-Saim — MERN Stack Developer & React/Node.js Specialist based in Lahore, Pakistan. Building scalable web applications, sleek UI/UX, and AI-driven solutions." />
-    <meta name="keywords" content="MERN Stack Developer, React Developer, Node.js, MongoDB, Full Stack Developer, Lahore, Pakistan, Portfolio" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Hafiz Rabi-Us-Saim — MERN Stack Developer based in Lahore, Pakistan. Building scalable React.js frontends, Node.js/Express REST APIs, MongoDB backends, and AI-driven web solutions." />
+    <meta name="keywords" content="Hafiz Rabi-Us-Saim, MERN Stack Developer, React Developer, Node.js Developer, Express.js, MongoDB, Full Stack Web Developer, Lahore, Pakistan" />
     <meta name="author" content="Hafiz Rabi-Us-Saim" />
     <meta property="og:title" content="Hafiz Rabi-Us-Saim | MERN Stack Developer" />
-    <meta property="og:description" content="Building scalable web applications, sleek UI/UX, and AI-driven solutions." />
+    <meta property="og:description" content="Building scalable React.js & Node.js web applications, clean UI/UX, and AI-driven solutions." />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-preview.svg" />
+    <meta property="og:image:alt" content="Hafiz Rabi-Us-Saim — MERN Stack Developer Portfolio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hafiz Rabi-Us-Saim | MERN Stack Developer" />
+    <meta name="twitter:description" content="MERN Stack Developer & React/Node.js Specialist based in Lahore, Pakistan." />
+    <meta name="twitter:image" content="/og-preview.svg" />
     <title>Hafiz Rabi-Us-Saim | MERN Stack Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Hafiz Rabi-Us-Saim",
+        "jobTitle": "MERN Stack Developer",
+        "email": "mailto:hafizrabiussaim@gmail.com",
+        "telephone": "+92-336-7947525",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Lahore",
+          "addressCountry": "PK"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Govt. Science College Lahore"
+          },
+          {
+            "@type": "EducationalOrganization",
+            "name": "Garrison College For Boys Lahore"
+          }
+        ],
+        "knowsLanguage": ["English", "Urdu", "Punjabi"],
+        "knowsAbout": [
+          "React.js",
+          "React Native",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "JavaScript",
+          "RESTful APIs",
+          "JWT Authentication",
+          "UI/UX Design"
+        ]
+      }
+    </script>
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          if (saved === 'light' || (!saved && prefersLight)) {
+            document.documentElement.classList.add('light');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#f3f6fb');
+          }
+        } catch (_) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

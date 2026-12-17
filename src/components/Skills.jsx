@@ -1,145 +1,101 @@
-import { useEffect, useRef, useState } from 'react';
-import {
-  Monitor, Server, Wrench, Award
-} from 'lucide-react';
+import { useRef } from 'react';
+import { Monitor, Server, Database, Wrench, Cloud, CheckCircle2 } from 'lucide-react';
+import { useInView } from '../hooks/useInView';
+import { SKILL_GROUPS, TECH_STACK_TAGS } from '../data/portfolioData';
 
-function useInView(ref, threshold = 0.15) {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setInView(true); },
-      { threshold }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [ref, threshold]);
-  return inView;
-}
-
-const skillGroups = [
-  {
-    title: 'Frontend',
+const GROUP_STYLES = {
+  blue: {
     icon: Monitor,
-    color: 'from-blue-600/20 to-blue-500/5',
+    color: 'from-blue-600/12 to-blue-500/5',
     border: 'border-blue-500/20',
-    iconColor: 'text-blue-400',
-    skills: [
-      { name: 'React.js', level: 90 },
-      { name: 'JavaScript (ES6+)', level: 88 },
-      { name: 'HTML5', level: 95 },
-      { name: 'CSS3', level: 90 },
-      { name: 'Responsive Web Design', level: 92 },
-    ],
+    iconColor: 'text-blue-400 bg-blue-500/10',
   },
-  {
-    title: 'Backend & Database',
+  cyan: {
     icon: Server,
-    color: 'from-cyan-600/20 to-cyan-500/5',
+    color: 'from-cyan-600/12 to-cyan-500/5',
     border: 'border-cyan-500/20',
-    iconColor: 'text-cyan-400',
-    skills: [
-      { name: 'Node.js', level: 85 },
-      { name: 'Express.js', level: 85 },
-      { name: 'MongoDB', level: 80 },
-      { name: 'RESTful APIs', level: 88 },
-      { name: 'JWT Authentication', level: 82 },
-    ],
+    iconColor: 'text-cyan-400 bg-cyan-500/10',
   },
-  {
-    title: 'Languages & Tools',
-    icon: Wrench,
-    color: 'from-violet-600/20 to-violet-500/5',
+  violet: {
+    icon: Database,
+    color: 'from-violet-600/12 to-violet-500/5',
     border: 'border-violet-500/20',
-    iconColor: 'text-violet-400',
-    skills: [
-      { name: 'C / C++', level: 75 },
-      { name: 'Git / GitHub', level: 88 },
-      { name: 'Figma', level: 78 },
-      { name: 'UI/UX Principles', level: 82 },
-    ],
+    iconColor: 'text-violet-400 bg-violet-500/10',
   },
-  {
-    title: 'Certifications',
-    icon: Award,
-    color: 'from-amber-600/20 to-amber-500/5',
+  amber: {
+    icon: Wrench,
+    color: 'from-amber-600/12 to-amber-500/5',
     border: 'border-amber-500/20',
-    iconColor: 'text-amber-400',
-    skills: [
-      { name: 'MERN Stack', level: 90 },
-      { name: 'AI (Python)', level: 70 },
-      { name: 'WordPress', level: 75 },
-    ],
+    iconColor: 'text-amber-400 bg-amber-500/10',
   },
-];
+};
 
-function SkillBar({ name, level, inView, delay }) {
-  return (
-    <div
-      className={`transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
-      <div className="flex justify-between items-center mb-1.5">
-        <span className="text-sm text-slate-300 font-medium">{name}</span>
-        <span className="text-xs font-mono text-slate-500">{level}%</span>
-      </div>
-      <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
-        <div
-          className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-1000 ease-out"
-          style={{ width: inView ? `${level}%` : '0%', transitionDelay: `${delay + 200}ms` }}
-        />
-      </div>
-    </div>
-  );
-}
+const ICON_BY_KEY = {
+  monitor: Monitor,
+  server: Server,
+  database: Database,
+  wrench: Wrench,
+  cloud: Cloud,
+};
 
 export default function Skills() {
   const ref = useRef(null);
-  const inView = useInView(ref);
+  const inView = useInView(ref, 0.12);
 
   return (
-    <section id="skills" className="py-24 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-950/10 to-transparent pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
+    <section id="skills" className="scroll-mt-20 py-24 relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-500/5 to-transparent pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative" ref={ref}>
         {/* Header */}
         <div className="text-center mb-16">
           <p className="font-mono text-blue-400 text-sm mb-2">// WHAT I USE</p>
           <h2 className="section-title text-gradient">Skills &amp; Technologies</h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full mx-auto" />
+          <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full mx-auto mb-4" />
+          <p className="section-subtitle">
+            Core technologies and engineering practices I use to build production-ready web and mobile applications.
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {skillGroups.map(({ title, icon: Icon, color, border, iconColor, skills }, gi) => (
-            <div
-              key={title}
-              className={`glass-card glass-card-hover rounded-2xl p-6 bg-gradient-to-br ${color} border ${border}
-                transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-              style={{ transitionDelay: `${gi * 150}ms` }}
-            >
-              <div className="flex items-center gap-3 mb-6">
-                <div className={`p-2 rounded-lg bg-white/5 ${iconColor}`}>
-                  <Icon size={20} />
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {SKILL_GROUPS.map(({ title, iconKey, accent, summary, skills }, gi) => {
+            const style = GROUP_STYLES[accent] || GROUP_STYLES.blue;
+            const Icon = ICON_BY_KEY[iconKey] || style.icon;
+            return (
+              <div
+                key={title}
+                className={`glass-card glass-card-hover rounded-2xl p-6 sm:p-7 bg-gradient-to-br ${style.color} border ${style.border}
+                  flex flex-col transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                style={{ transitionDelay: `${gi * 100}ms` }}
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className={`p-2.5 rounded-xl ${style.iconColor} shrink-0`}>
+                    <Icon size={20} />
+                  </div>
+                  <h3 className="text-text-primary font-bold text-lg">{title}</h3>
                 </div>
-                <h3 className="text-white font-bold text-lg">{title}</h3>
+                <p className="text-text-muted text-sm leading-relaxed mb-5">{summary}</p>
+                <ul className="space-y-2.5 mt-auto">
+                  {skills.map((skill) => (
+                    <li key={skill} className="flex items-center gap-2.5 text-sm text-text-secondary font-medium">
+                      <CheckCircle2 size={15} className="text-cyan-400 shrink-0" aria-hidden="true" />
+                      <span>{skill}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="space-y-4">
-                {skills.map((skill, si) => (
-                  <SkillBar
-                    key={skill.name}
-                    {...skill}
-                    inView={inView}
-                    delay={gi * 150 + si * 80}
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Technology badge cloud */}
-        <div className={`mt-16 text-center transition-all duration-700 delay-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <p className="font-mono text-slate-500 text-sm mb-6">// TECH STACK AT A GLANCE</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'HTML5', 'CSS3', 'Git', 'REST APIs', 'JWT', 'Figma', 'C++', 'AI/ML'].map(tech => (
+        <div
+          className={`mt-14 text-center transition-all duration-700 delay-300 ${
+            inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
+          <p className="font-mono text-text-muted text-sm mb-5">// TECH STACK AT A GLANCE</p>
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {TECH_STACK_TAGS.map((tech) => (
               <span key={tech} className="skill-badge cursor-default">{tech}</span>
             ))}
           </div>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="55%" stop-color="#111c36" />
+      <stop offset="100%" stop-color="#0b253a" />
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="120" y1="160" x2="880" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg-grad)" />
+  <circle cx="1020" cy="140" r="220" fill="#3b82f6" fill-opacity="0.12" />
+  <circle cx="180" cy="520" r="200" fill="#06b6d4" fill-opacity="0.12" />
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#1e293b" fill-opacity="0.45" stroke="#3b82f6" stroke-opacity="0.28" stroke-width="2" />
+  <text x="120" y="155" fill="url(#accent-grad)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28" font-weight="700">&lt;HRS /&gt;</text>
+  <text x="120" y="255" fill="#f1f5f9" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="900">Hafiz Rabi-Us-Saim</text>
+  <text x="120" y="325" fill="url(#accent-grad)" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="700">MERN Stack Developer · Full Stack Engineer</text>
+  <text x="120" y="395" fill="#94a3b8" font-family="Inter, Arial, sans-serif" font-size="26">Building scalable React &amp; Node.js applications, REST APIs, and AI-driven solutions.</text>
+  <rect x="120" y="455" width="210" height="48" rx="24" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-opacity="0.4" />
+  <text x="225" y="486" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="20" font-weight="600">Lahore, Pakistan</text>
+  <rect x="352" y="455" width="330" height="48" rx="24" fill="#06b6d4" fill-opacity="0.15" stroke="#06b6d4" stroke-opacity="0.4" />
+  <text x="517" y="486" text-anchor="middle" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="20" font-weight="600">React · Node · Express · MongoDB</text>
+</svg>
